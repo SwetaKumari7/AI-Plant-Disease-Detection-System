@@ -39,6 +39,8 @@ An AI-powered web application that identifies plant diseases from leaf images us
 - Total Classes: **38**
 - Includes healthy and diseased leaves
 - Images are preprocessed and resized before training
+- link-(https://www.kaggle.com/datasets/mgmitesh/plant-disease-detection-dataset)
+  
 
 ---
 
