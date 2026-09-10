@@ -19,7 +19,7 @@ class_names = ['Apple___Apple_scab', 'Apple___Black_rot', 'Apple___Cedar_apple_r
                       'Tomato___healthy']
 #additional settings
 st.set_page_config(
-    page_title="🌿 AI Plant Disease Recognition",
+    page_title="🌿 PlantGuard AI",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -90,7 +90,7 @@ app_mode = st.sidebar.selectbox("Choose the app mode", ["Home","About","Disease 
 if app_mode=="Home":
     # additional settings
     # st.header("Plant Disease Recognition System")
-    st.title("🌿 AI Powered Plant Disease Detection")
+    st.title("🌿 PlantGuard AI")
 
     st.subheader("Detect Plant Diseases in Seconds")
     image_path="home_page_image.jpeg"
