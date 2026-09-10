@@ -1,215 +1,137 @@
-# Plant Disease Detection using Deep Learning
+# 🌿 PlantGuard AI
+### Deep Learning Based Plant Disease Detection
 
-An AI-powered web application that identifies plant diseases from leaf images using a Convolutional Neural Network (CNN). The application provides disease diagnosis along with causes, symptoms, treatment recommendations, fertilizer suggestions, organic remedies, and prevention methods.
+PlantGuard AI is a deep learning-based web application that detects plant diseases from leaf images using a Convolutional Neural Network (CNN).
 
-> **Current Status:** The model performs very well on images similar to the PlantVillage dataset. I am currently working on improving its performance for real-world field images captured using mobile phones.
-
----
-
-##  Features
-
--  Detects **38 different plant diseases and healthy leaves**
--  CNN-based Deep Learning model built using TensorFlow/Keras
--  Upload a leaf image for prediction
--  Displays prediction confidence score
--  Provides disease treatment recommendations
--  Suggests organic treatment methods
--  Recommends fertilizers
--  Shows prevention tips
--  Interactive web interface built with Streamlit
+The application supports **38 plant disease and healthy-leaf classes** and provides prediction results along with disease information, symptoms, causes, treatment recommendations, fertilizer suggestions, organic remedies, and prevention tips.
 
 ---
 
-## 🛠 Tech Stack
+## 🚀 Features
 
+- 🌱 Detects **38 plant disease and healthy-leaf classes**
+- 🧠 CNN-based image classification using TensorFlow/Keras
+- 📷 Upload a plant leaf image for prediction
+- 📊 Displays prediction confidence
+- 🔝 Provides top prediction results
+- 💊 Shows disease treatment recommendations
+- 🌿 Provides organic treatment suggestions
+- 🧪 Provides fertilizer recommendations
+- 🛡️ Shows disease prevention methods
+- 🖥️ Interactive web interface built with Streamlit
+- ⚠️ Includes prediction limitations and confidence-aware handling
+
+---
+
+## 🛠️ Tech Stack
+
+### Programming Language
 - Python
-- TensorFlow / Keras
-- NumPy
+
+### Machine Learning / Deep Learning
+- TensorFlow
+- Keras
+- Convolutional Neural Networks (CNN)
+
+### Computer Vision
 - OpenCV
-- Streamlit
+- NumPy
+
+### Data Analysis & Evaluation
+- Pandas
 - Matplotlib
 - Scikit-learn
 
----
+### Web Application
+- Streamlit
 
-##  Dataset
-
-**Dataset:** PlantVillage Dataset
-
-- Total Classes: **38**
-- Includes healthy and diseased leaves
-- Images are preprocessed and resized before training
-- link-(https://www.kaggle.com/datasets/mgmitesh/plant-disease-detection-dataset)
-  
+### Development Tools
+- Jupyter Notebook
+- Git
+- GitHub
 
 ---
 
-##  Model Architecture
+## 📊 Dataset
 
-The CNN model consists of:
+### PlantVillage Dataset
 
-- Data Augmentation
-- Convolution Layers
+The model was trained using the PlantVillage-based plant disease dataset.
+
+**Dataset information:**
+
+- Number of classes: **38**
+- Contains healthy and diseased plant leaf images
+- Images are resized to **128 × 128 pixels**
+- Images are organized into training and validation datasets
+
+Dataset source:
+
+https://www.kaggle.com/datasets/mgmitesh/plant-disease-detection-dataset
+
+---
+
+## 🧠 Model Architecture
+
+PlantGuard AI uses a custom **Convolutional Neural Network (CNN)** for multi-class plant disease classification.
+
+The architecture includes:
+
+- Convolutional layers
 - Batch Normalization
-- MaxPooling Layers
-- Dropout
-- Fully Connected Dense Layers
-- Softmax Output Layer
+- MaxPooling layers
+- Fully connected Dense layers
+- Dropout regularization
+- Softmax output layer
 
-Optimizer:
-- Adam
+### Training Configuration
 
-Loss Function:
-- Categorical Crossentropy
-
-Evaluation Metric:
-- Accuracy
+| Parameter | Value |
+|---|---|
+| Input Image Size | 128 × 128 × 3 |
+| Number of Classes | 38 |
+| Optimizer | Adam |
+| Learning Rate | 0.0001 |
+| Loss Function | Categorical Crossentropy |
+| Output Activation | Softmax |
+| Batch Size | 32 |
 
 ---
 
-## Model Performance
+## 📈 Model Performance
 
-| Metric | Value |
-|---------|---------|
+The model achieved the following results on the validation dataset:
+
+| Metric | Result |
+|---|---:|
 | Training Accuracy | **99.63%** |
 | Validation Accuracy | **99.21%** |
 | Validation Loss | **0.0252** |
+| Precision | **~99%** |
+| Recall | **~99%** |
+| F1-Score | **~99%** |
 
-Classification Report:
-
-- Precision: **99%**
-- Recall: **99%**
-- F1-Score: **99%**
-
----
-
-##  Application Screenshots
-
-### Home Page
-
-### Disease Prediction
-
-### Disease Information
-
-##  Installation
-
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/Plant-Disease-Detection.git
-```
-
-Move into project folder
-
-```bash
-cd Plant-Disease-Detection
-```
-
-Create virtual environment
-
-```bash
-python -m venv tf_env
-```
-
-Activate environment
-
-Windows
-
-```bash
-tf_env\Scripts\activate
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Run Streamlit
-
-```bash
-streamlit run main.py
-```
+> **Important:** These results represent performance on the validation data from the same general dataset distribution used for training. They should not be interpreted as equivalent to real-world field accuracy.
 
 ---
 
-## 📁 Project Structure
+## 🖥️ Application
 
-```
-Plant-Disease-Detection/
-│
-├── main.py
-├── trained_model.keras
-├── plant_info.py
-├── requirements.txt
-├── README.md
-├── Training.ipynb
-├── dataset/
-├── screenshots/
-└── assets/
-```
+PlantGuard AI provides a Streamlit-based interface where users can upload a plant leaf image and receive a predicted class.
 
----
+The application provides:
 
-##  Future Improvements
-
-I am actively working on the following improvements:
-
-- Improve prediction accuracy for real-world field images
-- Automatic leaf detection using YOLO/OpenCV
-- Support multiple leaves in a single image
-- Weather-based disease risk prediction
-- Top-3 prediction probabilities
-- Grad-CAM visualization
-- Mobile-friendly deployment
-- Disease severity estimation
-- Multi-language support
+1. Image upload
+2. Image preview
+3. Disease/healthy prediction
+4. Prediction confidence
+5. Top prediction results
+6. Disease information
+7. Symptoms and causes
+8. Treatment recommendations
+9. Fertilizer suggestions
+10. Organic remedies
+11. Prevention methods
 
 ---
 
-##  Current Limitation
-
-The model is trained on the **PlantVillage Dataset**, which mainly contains images captured under controlled conditions with clean backgrounds.
-
-As a result:
-
-- It performs exceptionally well on PlantVillage-like images.
-- Some real-world field images with complex backgrounds, poor lighting, multiple leaves, or different camera angles may not be classified correctly.
-
-I am currently working on improving the model by training it on real-world agricultural datasets and incorporating automatic leaf segmentation before prediction.
-
----
-
-## Learning Outcomes
-
-Through this project I gained practical experience in:
-
-- Deep Learning using CNN
-- Image Classification
-- TensorFlow/Keras
-- Model Training & Evaluation
-- Streamlit Deployment
-- Data Augmentation
-- Git & GitHub
-- Python Application Development
-
----
-
-##  Author
-
-**Sweta Kumari**
-
-B.Tech Information Technology
-
-Interested in:
-
-- Artificial Intelligence
-- Machine Learning
-- Deep Learning
-- Python Development
-
-
-
-## ⭐ Support
-
-If you found this project useful, consider giving it a ⭐ on GitHub.
